@@ -6,6 +6,19 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [Unreleased]
+
+### 🆕 New / 新增
+
+#### 🧩 Claude Code Plugin
+
+- **新增 Claude Code 插件市场：** 仓库根目录加入 `.claude-plugin/marketplace.json`，插件本体在 `plugins/agent-reach/`。Claude Code 用户可以两条命令装好：`/plugin marketplace add Panniantong/agent-reach` → `/plugin install agent-reach@agent-reach`
+- **插件内容：** 路由 skill（`agent_reach/skill/` 的副本）+ `.mcp.json` 里的 Exa 搜索（`https://mcp.exa.ai/mcp`，免 Key）。插件只装 skill 不装上游 CLI，平台读取仍需 `agent-reach install`
+- **新增 `scripts/sync_plugin.py`：** 以 `agent_reach/skill/` 为唯一真源重新生成插件副本，并把 `__version__` 写进两个 manifest。`--check` 模式检测漂移，`tests/test_plugin.py` 会跑
+- **未捆绑 agent-reach 自己的 MCP server：** 它只暴露 `get_status`，与 skill 已经在用的 `agent-reach doctor --json` 重复，且 stdio 命令在 pipx/venv 安装下不一定在 PATH 上
+
+---
+
 ## [1.3.1] - 2026-03-27
 
 ### 🐛 Bug Fixes / 修复

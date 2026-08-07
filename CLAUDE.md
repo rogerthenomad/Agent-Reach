@@ -21,10 +21,13 @@ Repo: github.com/Panniantong/Agent-Reach | License: MIT | Version: 1.5.0
 - `agent_reach/channels/` — One file per platform (twitter.py, reddit.py, youtube.py, etc.)
 - `agent_reach/channels/base.py` — Base channel class (all channels inherit from this)
 - `agent_reach/integrations/mcp_server.py` — MCP server integration
-- `agent_reach/skill/` — OpenClaw skill files
+- `agent_reach/skill/` — OpenClaw skill files (single source of truth for the skill)
 - `agent_reach/guides/` — Usage guides
 - `tests/` — pytest tests
 - `config/mcporter.json` — MCP tool config
+- `.claude-plugin/marketplace.json` — Claude Code plugin marketplace
+- `plugins/agent-reach/` — Claude Code plugin (generated skill copy + `.mcp.json`)
+- `scripts/sync_plugin.py` — Regenerates the plugin from `agent_reach/skill/`
 
 ## Conventions
 - Python 3.10+ with type hints
@@ -38,6 +41,7 @@ Repo: github.com/Panniantong/Agent-Reach | License: MIT | Version: 1.5.0
 - NEVER modify upstream open source projects' source code
 - Agent Reach is a "glue layer" — only route and call, don't reimagine
 - Version in THREE places must match: `pyproject.toml`, `__init__.py`, `tests/test_cli.py`
+- Never hand-edit `plugins/agent-reach/skills/` or the `version` in either manifest — run `python scripts/sync_plugin.py` after touching `agent_reach/skill/` or bumping the version
 - Always new branch for changes, PR to main, never push to main directly
 - Run `pytest tests/ -v` before committing — all tests must pass
 - Cookie-based auth (Twitter, XHS): use Cookie-Editor export method only, no QR scan
