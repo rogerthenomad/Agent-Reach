@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "agent-reach",
+  "displayName": "Agent Reach",
+  "version": "1.5.0",
+  "description": "Give your agent internet access: read and search 15 platforms (Twitter/X, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu, LinkedIn, V2EX, RSS and more) through Agent Reach's routing skill, plus Exa web search over MCP.",
+  "author": {
+    "name": "Neo Reid",
+    "url": "https://github.com/Panniantong"
+  },
+  "homepage": "https://github.com/Panniantong/Agent-Reach",
+  "repository": "https://github.com/Panniantong/agent-reach",
+  "license": "MIT",
+  "keywords": [
+    "search",
+    "research",
+    "web",
+    "social-media",
+    "twitter",
+    "reddit",
+    "youtube",
+    "github",
+    "rss",
+    "mcp"
+  ]
+}

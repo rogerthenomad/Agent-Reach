@@ -172,6 +172,21 @@ AI Agent 已经能帮你写代码、改文档、管项目——但你让它去�
 安装完之后，`agent-reach doctor` 一条命令告诉你每个渠道的状态、当前走哪条路。
 </details>
 
+### Claude Code 用户：也可以装成 Plugin
+
+嫌手动往 `~/.claude/skills/` 里塞文件麻烦？本仓库自带一个 Claude Code 插件市场：
+
+```
+/plugin marketplace add Panniantong/agent-reach
+/plugin install agent-reach@agent-reach
+```
+
+装进去的是**路由 skill + Exa 搜索（MCP 接入，免费无需 Key）**。
+
+> ⚠️ **插件只装 skill，不装工具。** 读推特/Reddit/B站/小红书还是要上游 CLI，仍然需要跑
+> `agent-reach install`（见上面那句话）。两者顺序无所谓，装完 `agent-reach doctor` 体检。
+> 细节见 [plugins/agent-reach/README.md](plugins/agent-reach/README.md)。
+
 ---
 
 ## 装好就能用
